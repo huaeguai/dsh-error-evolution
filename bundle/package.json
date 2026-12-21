@@ -1,0 +1,33 @@
+{
+  "name": "@local/dsh-error-evolution",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Injects a verified DSH error-handling protocol into every session's system prompt, plus self-learning memory: explicit remember/forget, correction learning, pattern distillation, and keyword-graph multi-hop recall.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "hooks.logic.js",
+    "memory.logic.js",
+    "memory.store.js",
+    "correction.logic.js",
+    "pattern.logic.js",
+    "graph.logic.js",
+    "redact.logic.js",
+    "hit-buffer.logic.js",
+    "protocol.txt",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

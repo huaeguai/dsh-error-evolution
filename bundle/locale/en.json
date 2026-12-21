@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Error handling protocol",
+    "description": "Injects a verified error-handling protocol into every session, classifying tool, sandbox, gateway and runtime errors by structured code so past mistakes are not repeated.",
+    "detail": "docs/DETAIL.md"
+  }
+}
