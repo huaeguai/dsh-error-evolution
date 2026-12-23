@@ -9,8 +9,7 @@ import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const CORDIS = 'D:/DeepSeek Harness/022rc5/resources/app/dsh/node_modules/@deepseek-ai/cordis/lib/index.js'
-const BUNDLE = 'D:/Ai/dsh/dsh-error-evolution/bundle/index.js'
+import { CORDIS, BUNDLE } from './_env.mjs'
 
 const SANDBOX_HOME = mkdtempSync(join(tmpdir(), 'dsh-pattern-test-'))
 process.env.DSH_HOME = SANDBOX_HOME

@@ -5,8 +5,7 @@
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 
-const CORDIS = 'D:/DeepSeek Harness/022rc5/resources/app/dsh/node_modules/@deepseek-ai/cordis/lib/index.js'
-const BUNDLE = 'D:/Ai/dsh/dsh-error-evolution/bundle/index.js'
+import { CORDIS, BUNDLE } from './_env.mjs'
 
 const { Context } = await import(pathToFileURL(CORDIS).href)
 

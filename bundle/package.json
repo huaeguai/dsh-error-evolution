@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-error-evolution",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Injects a verified DSH error-handling protocol into every session's system prompt, plus self-learning memory: explicit remember/forget, correction learning, pattern distillation, and keyword-graph multi-hop recall.",
+  "description": "Injects a verified DSH error-handling protocol plus active-learning self-correction strategies into every session's system prompt, with self-learning memory: explicit remember/forget, correction learning, pattern distillation, and keyword-graph multi-hop recall.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
