@@ -37,6 +37,15 @@ DeepSeek Harness（DSH）的错误种类很多：schema 参数错误、工具输
 - **写盘节流**：命中计数（hits）累积到内存 buffer，达阈值（默认 10）才原子落盘；内容变更时顺带 flush。可用 `DSH_ERROR_EVOLUTION_HIT_FLUSH_THRESHOLD` 调整。
 - **图边缓存**：建边是 O(n²)，按「minEdgeWeight + 条目 id 与排序后 keywords」签名复用，只在签名变化时重建。
 
+### 主动学习与自我纠错策略（本机 DSH 闭环融合）
+
+在错误码处置之外，规约全文追加了本机 DSH 已验证的策略层，随 system prompt 一同注入：
+
+- **主动学习强制路由**：卡住、结果不符、准备换方案/降标准/请用户补充信息时，先调用 `muse-active-learning`。
+- **会话防错清单 8 条**：先批处理后返回、需要工具就立即调用、只用当前 SDK 存在的 API、工具名与参数精确、脚本落盘执行、批处理逐项兜异常、信息够就停、范围一次定调。
+- **自我进化闭环**：失败轨迹按 `last_line` 增量归纳 → 与 AGENTS.md 规则去重 → 追加新规则 → 写报告与日志；附带 9 个高频失败信号词。
+- **回答模式偏好**：自我纠错、绝对诚实（不编造数据/链接/人物）、按场景叠加行业专家/拒绝废话/说人话。
+
 ## 测试
 
 十三套测试，**157/157 全通过**（既有纯逻辑单测，也有基于真实 cordis 运行时的集成测试；运行时测试用临时 `DSH_HOME` 隔离）：
@@ -50,6 +59,8 @@ DeepSeek Harness（DSH）的错误种类很多：schema 参数错误、工具输
 | test-graph-logic | 24/24 | test-graph-runtime | 7/7 |
 | test-redact-logic | 20/20 | test-redact-runtime | 5/5 |
 | test-hit-buffer-logic | 16/16 | | |
+
+`verify/_env.mjs` 自动定位当前仓库的 `bundle/index.js` 与本机 `@deepseek-ai/cordis`（支持 DSH 与用户目录分盘安装），无需硬编码开发机路径。若自动探测未命中，可设 `DSH_CORDIS_PATH` 指向本机 `cordis/lib/index.js`；`DSH_ERROR_EVOLUTION_BUNDLE` 可覆盖 bundle 入口。
 
 复现命令：
 
