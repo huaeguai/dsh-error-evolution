@@ -1,0 +1,18 @@
+{
+  "hits": {
+    "AUTO-EVOLUTION.md": {
+      "SCHEDULE_ID": 1,
+      "DSH_HOME": 25
+    },
+    "USAGE-POLICY.example.md": {
+      "SCHEDULE_ID": 1,
+      "MACHINE_ID": 1,
+      "DSH_HOME": 1,
+      "OWNER": 2
+    },
+    "self-evolve/evolve.py": {
+      "DSH_HOME": 1
+    }
+  },
+  "residual": []
+}
