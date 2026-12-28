@@ -83,6 +83,18 @@ for t in test-*.mjs; do node "$t"; done
 
 完整功能说明见 `bundle/docs/DETAIL.md`。
 
+## 自主进化学习闭环（脱敏公开版）
+
+本仓库同时收录一套经本机实跑验证、按 P5 全程脱敏导出的自主进化学习规范与工具，供直接复用：
+
+- `AUTO-EVOLUTION.md`：完整规范（现状梳理、A/B/C 三类增量调查、频次约束、100 分制评分、卡片台账、采用后反映与确认、每周回看）
+- `USAGE-POLICY.example.md`：使用方针模板（目标、自动化现状、卡点、外部连接、要避免的费用与权限、追加搜索词）
+- `AUTO-EVOLUTION-CARDS.example.md`：候选台账模板（卡片字段与调查日志）
+- `self-evolve/evolve.py`：增量挖掘失败轨迹的引擎（按 `DSH_HOME` 环境变量定位目录，默认 `<DSH_HOME>` 需自行填写）
+- `self-evolve/redaction-report.json`：脱敏命中统计（仅类型与次数，不含原文映射）
+
+所有本机路径、账号、任务/会话 id 与网络地址均已替换为不可逆占位符，不保留可逆映射表。
+
 ## 来源
 
 规约正文由 DSH 0.2.2-rc.5 的 `@deepseek-ai/dsh/docs/` 官方文档与运行时源码系统归纳而成，随包存为 `bundle/protocol.txt`；精简版见 `PROTOCOL_SLIM.md`。
