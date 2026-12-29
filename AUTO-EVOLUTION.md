@@ -35,7 +35,9 @@
 调查对象是上次正常完成的调查结束时刻到本次开始时刻之间新增的内容：
 
 - A 类（本机主源）：`[REDACTED:DSH_HOME]nebula-precision.jsonl` 新增失败轨迹、`[REDACTED:DSH_HOME]self-evolve/evolve.py` 的信号命中结果、`[REDACTED:DSH_HOME]dsh-infinite-gen-n-trace.log` 异常段
-- B 类（生态源）：DSH 及已装插件的公开公告、Release、开放 Issues（含评论，剔除带 `pull_request` 字段的项）、官方文档变更，经 `web_fetch` 或 `curl -k` 读取
+- B 类（生态源 / github.com 路径）：
+  - B1 定向仓库：DSH 及已装插件的公开公告、Release、开放 Issues（含评论，剔除带 `pull_request` 字段的项）、官方文档变更，经 `web_fetch` 或 `curl -k` 读取
+  - B2 github.com 公开检索：`https://api.github.com/search/repositories?q=<QUERY>`、`https://api.github.com/search/issues?q=<QUERY>`、`https://github.com/search?q=<QUERY>&type=repositories`，用于发现与 DSH、DeepSeek Harness 及本机已装插件直接相关的公开仓库、插件、Issues 与教程；命中后按第 3 节打开原文确认正文，按第 4 节用 `owner/repo#number` 或 `owner/repo` 去重
 - C 类（国内平台补充源）：
   - C1 检索主入口：`https://so.toutiao.com/search?keyword=<QUERY>`（含抖音、头条的视频与图文索引）、`https://juejin.cn/search?query=<QUERY>`、`https://cn.bing.com/search?q=<QUERY>`
   - C2 B站详情：`https://api.bilibili.com/x/web-interface/view?bvid=<BVID>`，读 `title`、`desc`、`pubdate`、`owner.name`、`stat`
@@ -63,7 +65,7 @@ A 类命中按 `evolve.py` 的 SIGNALS 归类；B/C 类只保留与 DSH、DeepSe
 
 3. 获取方式的约束
 
-信息源只限本机文件、上述国内公开搜索页、B站公开详情接口、抖音公开分享页、GitHub 公开仓库与官方公告等任何人都能确认的内容。
+信息源只限本机文件、上述国内公开搜索页、B站公开详情接口、抖音公开分享页、github.com 公开仓库/检索页与官方公告等任何人都能确认的内容。
 
 以下方式不使用：
 - 登录、Cookie、API key 用于抓取
@@ -86,7 +88,7 @@ A 类命中按 `evolve.py` 的 SIGNALS 归类；B/C 类只保留与 DSH、DeepSe
 - B站：`BV<id>` 或 `av<aid>`（`bvid` 与 `aid` 指向同一视频时合并为一张）
 - 头条/图文：`article_id` 或 `group_id`
 - 掘金：`entry_id`
-- GitHub：`owner/repo#number`
+- GitHub：`owner/repo#number`（Issue/PR）、`owner/repo`（仓库 README/Release/教程）
 - 本机轨迹：`nebula-precision.jsonl` 行号 + `trace_id`
 
 URL 写法不同、只要 ID 相同就当作同一个。
